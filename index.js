@@ -1,8 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const core = require('@actions/core');
-const exec = require('@actions/exec');
-const common = require('@zaproxy/actions-common-scans');
+import fs from 'fs';
+import path from 'path';
+import * as core from '@actions/core';
+import * as exec from '@actions/exec';
+import * as common from '@zaproxy/actions-common-scans';
 
 const generatedPlanName = '.zap-mcp-plan.yaml';
 
@@ -44,7 +44,7 @@ async function run() {
             artifactName = 'zap_mcp_scan';
         }
 
-        const templatePath = path.join(__dirname, 'plan-template.yaml');
+        const templatePath = path.join(import.meta.dirname, 'plan-template.yaml');
         const template = fs.readFileSync(templatePath, 'utf8');
         const rendered = template.replaceAll('{{MCP_TARGET}}', target);
         generatedPlanPath = path.join(workspace, generatedPlanName);

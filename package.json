@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "ZAP MCP scan action",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "package": "ncc build index.js -o dist --target es2024 && cp plan-template.yaml dist/"
   },
@@ -26,8 +27,8 @@
     "url": "https://github.com/zaproxy/action-mcp-scan/issues"
   },
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@actions/exec": "^1.1.1",
+    "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0",
     "@zaproxy/actions-common-scans": "^1.4.0"
   },
   "devDependencies": {
